@@ -6,10 +6,11 @@ let power;
 let currentValue;
 let previousValue;
 let currentOperation;
+let signDisplay = document.querySelector("#sign-display");
+let minusSign = 0;
 
 function handleButton(event) {
     let btn = event.target;
-    // If calculator is powered off, only react to [ON/C]
     if (!power && btn.id != "on-clear") {
         return;
     }
@@ -106,6 +107,16 @@ function handleDigit(digit) {
 
 function handleOperation(btn) {
     let op = btn.id;
+    switch (op) {
+    case "plus-minus":
+        toggleSign();
+        break;
+    case "add":
+    case "subtract":
+    case "multiply":
+    case "divide":
+        break;
+    }
     currentOperation = op;
     previousValue = currentValue;
     currentValue = 0;
@@ -135,6 +146,11 @@ function operate(op, prev, cur) {
         break;
     }
     updateDisplay();
+}
+
+function toggleSign() {
+    minusSign = minusSign == 0 ? 1 : 0;
+    signDisplay.textContent = minusSign == 1 ? "-" : "";
 }
     
 
