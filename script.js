@@ -1,13 +1,11 @@
 const PRECISION = 8;
 
 let buttons = document.querySelectorAll(".calculator button");
-let display = document.querySelector("#display");
-display.textContent = "";
-let power = 0;
+let display = document.querySelector("#digits-display");
+let power;
 let currentValue;
 let previousValue;
 let currentOperation;
-let lastKey;
 
 function handleButton(event) {
     let btn = event.target;
@@ -15,10 +13,25 @@ function handleButton(event) {
     if (!power && btn.id != "on-clear") {
         return;
     }
-    switch (btn.id) {
-    case "on-clear":
+
+    if (btn.id == "on-clear") {
         handleOnClear();
-        break;
+        return;
+    }
+    
+    if (btn.classList.contains("digit")) {
+        handleDigitButton(btn);
+        return;
+    }
+
+    if (btn.classList.contains("operation")) {
+        handleOperation(btn);
+        return;
+    }
+}
+
+function handleDigitButton(btn) {
+    switch (btn.id) {
     case "button-1":
         handleDigit(1);
         break;
@@ -49,14 +62,9 @@ function handleButton(event) {
     case "button-0":
         handleDigit(0);
         break;
-    case "add":
-        handleOperation("add");
-        break;
-    case "equals":
-        operate(currentOperation, previousValue, currentValue);
-        break;
     }
 }
+    
 
 // If in the middle of operation, first [ON/C] resets current value,
 // and second resets operation.
@@ -66,11 +74,7 @@ function handleOnClear() {
         resetCurrent();
         return;
     }
-    if (lastKey == "on-clear") {
-        reset();
-    } else {
-        resetCurrent();
-    }
+    resetCurrent();
 }
 
 // reset current input value (correction)
@@ -100,13 +104,17 @@ function handleDigit(digit) {
     appendToDisplay(digit);
 }
 
-function handleOperation(op) {
+function handleOperation(btn) {
+    let op = btn.id;
     currentOperation = op;
     previousValue = currentValue;
     currentValue = 0;
 }
 
 function appendToDisplay(digit) {
+    if (display.textContent.length == PRECISION) {
+        return;
+    }
     display.textContent += digit;
     currentValue = Number(display.textContent);
 }

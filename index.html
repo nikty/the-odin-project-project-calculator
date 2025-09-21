@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>The Odin Project: Foundations - Calculator</title>
+    <title>TI-108 Calculator Emulator</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <h1>Calculator Emulator</h1>
+    <h1>TI-108 Calculator Emulator</h1>
     <div class="side-by-side">
       <div class="calculator">
         <div class="top">
-          <div id="display"></div>
+          <div id="display">
+            <div id="sign-display"></div>
+            <div id="digits-display"></div>
+          </div>
           <div class="logo-model">
             <div id="logo">TEXAS INSTRUMENTS</div>
             <div id="model">TI-108</div>
@@ -20,12 +23,12 @@
         </div>
         <div class="buttons">
           <div class="buttons-left">
-            <button id="plus-minus" class="red">+/-</button>
-            <button id="sqrt" class="red">sqrt</button>
-            <button id="percent" class="red">%</button>
-            <button id="mrc" class="red">MRC</button>
-            <button id="m-minus" class="red">M-</button>
-            <button id="m-plus" class="red">M+</button>
+            <button id="plus-minus" class="operation red">+/-</button>
+            <button id="sqrt" class="operation red">sqrt</button>
+            <button id="percent" class="operation red">%</button>
+            <button id="mrc" class="operation red">MRC</button>
+            <button id="m-minus" class="operation red">M-</button>
+            <button id="m-plus" class="operation red">M+</button>
             <button id="button-7" class="digit white">7</button>
             <button id="button-8" class="digit white">8</button>
             <button id="button-9" class="digit white">9</button>
@@ -35,16 +38,16 @@
             <button id="button-1" class="digit white">1</button>
             <button id="button-2" class="digit white">2</button>
             <button id="button-3" class="digit white">3</button>
-            <button id="on-clear" class="red">ON/C</button>
+            <button id="on-clear" class="operation red">ON/C</button>
             <button id="button-0" class="digit white">0</button>
-            <button id="point" class="white">.</button>
+            <button id="point" class="digit white">.</button>
           </div>
           <div class="buttons-right">
-            <button id="divide" class="red">÷</button>
-            <button id="multiply" class="red">×</button>
-            <button id="subtract" class="red">-</button>
-            <button id="add" class="red">+</button>
-            <button id="equals" class="red">=</button>
+            <button id="divide" class="operation red">÷</button>
+            <button id="multiply" class="operation red">×</button>
+            <button id="subtract" class="operation red">-</button>
+            <button id="add" class="operation red">+</button>
+            <button id="equals" class="operation red">=</button>
           </div>
         </div>
       </div>
